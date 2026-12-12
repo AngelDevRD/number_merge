@@ -1,3 +1,4 @@
+import 'package:angeldev_updater/updater_banner.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -20,6 +21,7 @@ class NumberMergeApp extends ConsumerWidget {
     return MaterialApp.router(
       title: 'Number Merge',
       debugShowCheckedModeBanner: false,
+      builder: (context, child) => AngelDevUpdateBanner(appId: 'number-merge', child: child!),
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: _toFlutterThemeMode(themeMode),

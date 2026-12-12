@@ -10,6 +10,11 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  angeldev_updater:
+    git:
+      url: https://github.com/AngelDevRD/angeldev-updater.git
+      path: packages/angeldev_updater
+      ref: v0.1.2
 
   cupertino_icons: ^1.0.8
   flutter_riverpod: ^2.6.1
