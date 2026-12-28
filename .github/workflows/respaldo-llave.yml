@@ -1,0 +1,25 @@
+# Temporal: copia la llave de firma a la PC de Angel. Se quita al terminar.
+name: Respaldo de llave
+on:
+  workflow_dispatch:
+
+jobs:
+  respaldo:
+    runs-on: [self-hosted, llave]
+    steps:
+      - shell: powershell
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KS_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $dir = 'C:\Users\je416\Documents\Respaldos-llaves\number_merge'
+          if (Test-Path "$dir\release.jks") { throw 'Ya existe una copia' }
+          New-Item -ItemType Directory -Force $dir | Out-Null
+          $bytes = [Convert]::FromBase64String(($env:KS_B64 -replace '\s', ''))
+          [IO.File]::WriteAllBytes("$dir\release.jks", $bytes)
+          $props = "storeFile=release.jks`nstorePassword=$env:KS_PASS`nkeyAlias=$env:KS_ALIAS`nkeyPassword=$env:KEY_PASS`n"
+          [IO.File]::WriteAllText("$dir\key.properties", $props)
+          Write-Output "Llave guardada: $($bytes.Length) bytes"
